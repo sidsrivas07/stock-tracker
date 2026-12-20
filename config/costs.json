@@ -1,0 +1,102 @@
+{
+  "verified": false,
+  "verified_on": null,
+  "sources": [],
+  "synthetic": false,
+  "currency": "INR",
+  "rounding": "ROUND_HALF_UP",
+  "effective_from": null,
+  "effective_until": null,
+  "slippage_bps": null,
+  "rules": {
+    "BUY": [
+      {
+        "name": "brokerage",
+        "basis": null,
+        "value": null,
+        "cap": null
+      },
+      {
+        "name": "exchange_transaction_charges",
+        "basis": null,
+        "value": null,
+        "cap": null
+      },
+      {
+        "name": "sebi_turnover_charges",
+        "basis": null,
+        "value": null,
+        "cap": null
+      },
+      {
+        "name": "securities_transaction_tax",
+        "basis": null,
+        "value": null,
+        "cap": null
+      },
+      {
+        "name": "gst",
+        "basis": null,
+        "value": null,
+        "cap": null
+      },
+      {
+        "name": "stamp_duty",
+        "basis": null,
+        "value": null,
+        "cap": null
+      },
+      {
+        "name": "depository_charges",
+        "basis": null,
+        "value": null,
+        "cap": null
+      }
+    ],
+    "SELL": [
+      {
+        "name": "brokerage",
+        "basis": null,
+        "value": null,
+        "cap": null
+      },
+      {
+        "name": "exchange_transaction_charges",
+        "basis": null,
+        "value": null,
+        "cap": null
+      },
+      {
+        "name": "sebi_turnover_charges",
+        "basis": null,
+        "value": null,
+        "cap": null
+      },
+      {
+        "name": "securities_transaction_tax",
+        "basis": null,
+        "value": null,
+        "cap": null
+      },
+      {
+        "name": "gst",
+        "basis": null,
+        "value": null,
+        "cap": null
+      },
+      {
+        "name": "stamp_duty",
+        "basis": null,
+        "value": null,
+        "cap": null
+      },
+      {
+        "name": "depository_charges",
+        "basis": null,
+        "value": null,
+        "cap": null
+      }
+    ]
+  },
+  "notes": "Unknown values are NOT zero. Verify buy/sell applicability, bases, rate fractions, caps, rounding and effective dates. See config/README.md. Slippage is a separate documented assumption."
+}

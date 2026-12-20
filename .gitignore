@@ -2,8 +2,29 @@ __pycache__/
 *.pyc
 .venv/
 .env
-data/
+/data/
 *.db
 .ipynb_checkpoints/
 .DS_Store
 .vscode/
+
+# Local configuration and credentials
+.env.*
+*.pem
+*.key
+credentials*.json
+# Python caches and environments
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Local databases and generated artifacts
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite3-*
+outputs/
+logs/
+*.log

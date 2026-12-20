@@ -1,0 +1,16 @@
+{
+  "project_name": "Stock Tracker",
+  "mode": "paper",
+  "market": "NSE",
+  "asset_class": "cash_equity",
+  "currency": "INR",
+  "timezone": "Asia/Kolkata",
+  "data": {
+    "provider": "yfinance",
+    "interval": "1d",
+    "universe": "Nifty 50",
+    "symbols": [],
+    "database_path": "data/market.sqlite3"
+  },
+  "random_seed": 42
+}

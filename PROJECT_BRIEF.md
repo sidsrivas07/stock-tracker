@@ -112,3 +112,11 @@ You may not remember earlier conversations, so the repo files are your memory. P
 5. Session end. Before I stop for the day, remind me to update `NOTES.md` with what we did and decided, to commit any finished work, and to note the next step, so the next session can pick up cleanly.
 
 Please read this and keep it as background for the whole project. Do not start any work yet. Reply with a short summary of the project and of how you will coach me through git and the session habits above, so I can confirm you understood, and then wait for my instructions.
+
+## Implementation decisions after Phases 1 and 2
+- Project folder is Stock_Predic. Python 3.12 is the tested environment; the code requires Python 3.11+.
+- Matplotlib is the initial plotting library. Direct and transitive package versions are recorded.
+- Phase 1 snapshots current Nifty membership and immutable download versions; historical membership remains a future data requirement.
+- Phase 2 supports long-only whole-share market fills from explicit later quotes, persistent SQLite accounting, and average cost including entry fees. No leverage, shorting, partial fills, settlement simulation, or automatic corporate-action accounting yet.
+- Fee rules use decimal strings and explicit per-side bases. Real rules remain unverified; only tests/demo use clearly synthetic costs.
+- User requested Phases 1 and 2 in one working session and deferred commits/pushes.
