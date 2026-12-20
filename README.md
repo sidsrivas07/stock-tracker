@@ -8,7 +8,7 @@ Read PROJECT_BRIEF.md for the plan, AGENTS.md for working rules, and NOTES.md fo
 
 Tested with Python 3.12 on macOS arm64. Python 3.11+ is required by the project; the recorded dependency snapshot has been tested on 3.12 only. The current project already has `.venv` and installed dependencies.
 
-Run from `/Users/sid_sri04/Documents/Projects/Stock_Predic`:
+Run these commands from the project root:
 
 ```sh
 source .venv/bin/activate
@@ -73,6 +73,6 @@ Have Claude review money logic and tests as a second opinion before relying on r
 
 ## Working and session habits
 
-The user runs all git/GitHub commands. Commits and pushes are deferred for this session. Check changes and avoid committing `.env`, keys, `.venv`, downloaded data, charts, or databases. `.gitignore` does not remove files already tracked by Git.
+The user runs all git/GitHub commands. Review changes and avoid committing `.env`, keys, `.venv`, downloaded data, charts, or databases. `.gitignore` does not remove files already tracked by Git.
 
 At the start of each session, read PROJECT_BRIEF.md, AGENTS.md, and NOTES.md. At the end, update verification results, decisions, commit status, and next steps. Phase 3 is the backtester with baseline strategies; first review execution timing and corporate-action assumptions.

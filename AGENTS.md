@@ -21,5 +21,3 @@ Read PROJECT_BRIEF.md, AGENTS.md, and NOTES.md at the start of every session and
 - Evaluate after costs against buy-and-hold. Document survivorship bias (using today's surviving stocks for past periods), data quality, and execution assumptions.
 - Record data versions, settings, seeds, dependency versions, and date ranges when experiments are implemented.
 
-## Current session exception
-The user explicitly requested Phases 1 and 2 together without waiting for further instructions, deferring commits/pushes. Work remained on the existing phase0-setup branch. Resume the usual feature-branch coaching for later work.

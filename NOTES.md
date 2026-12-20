@@ -1,31 +1,31 @@
 # Session notes
 
 ## Completed implementation: Phases 0, 1, and 2
-- Root: /Users/sid_sri04/Documents/Projects/Stock_Predic.
-- Read PROJECT_BRIEF.md, AGENTS.md, and prior NOTES.md before work.
-- User requested both phases without further pauses and deferred commits/pushes. Existing branch observed: phase0-setup. No git/gh commands or repository mutations were performed by the assistant. User must verify commit status; changes from this session remain uncommitted by the assistant.
-- Existing Python 3.12 virtual environment now has pandas, NumPy, yfinance, matplotlib, and pytest from the agreed stack. Direct pins and complete environment snapshot are saved.
-- Phase 1: provider interface, Yahoo adapter, strict daily-bar validation, SQLite latest prices plus immutable ingest snapshots, saved charts, current Nifty 50 membership snapshots, batch CLI and download reports. Invalid raw responses and diagnostics are kept separately under ignored data/rejected/.
-- Phase 2: decimal INR wallet, whole-share long-only market fills, configurable itemized fees/caps/slippage, cost basis, realized/unrealized P&L, SQLite atomic persistence, idempotent order IDs, rejected-order logging, broker interface, CLI, and offline synthetic demo.
-- Cost config uses null placeholders with explicit per-side rules. Real broker CLI correctly refuses unverified assumptions. No Indian fee/tax rates were invented.
-- Fixed .gitignore to ignore only root /data/, keeping src/data visible for staging.
+- Project root is this repository. Avoid recording machine-specific absolute paths in tracked notes.
+- The user requested Phases 1 and 2 together. Work was carried out on the existing `phase0-setup` branch.
+- Commit `dbd2d10` (`Build price data and paper broker`) is pushed to GitHub.
+- Pull request #1, `Build price data and paper broker`, is open from `phase0-setup` to `main`. GitHub reports it is mergeable. It has not been merged. The public repository default branch is `main`.
+- The user runs all Git and GitHub commands. Current notes update needs committing and pushing by the user to update the open pull request.
+- Python 3.12 virtual environment contains pandas, NumPy, yfinance, matplotlib, and pytest. Direct pins and full environment snapshot are saved.
+- Phase 1 includes the provider interface, Yahoo adapter, strict daily-bar validation, SQLite latest prices and immutable ingest snapshots, charts, current Nifty 50 membership snapshots, batch CLI, and download reports. Invalid raw responses and diagnostics are kept under ignored `data/rejected/`.
+- Phase 2 includes decimal INR wallet accounting, whole-share long-only market fills, configurable itemized fees/caps/slippage, cost basis, realized and unrealized P&L, atomic SQLite persistence, idempotent order IDs, rejected-order logging, a broker interface and CLI, and an offline synthetic demo.
+- Cost config uses unknown placeholders and explicit per-side rules. The broker CLI rejects unverified assumptions. No Indian fee or tax values were invented.
+- `.gitignore` ignores only the root `data/` directory so `src/data/` remains trackable.
 
 ## Verification
-- Final test run: 62 passed in 9.11 seconds on Python 3.12.
-- Offline tests cover validation, provider options, storage/versioning, chart output, universe schema, money rounding, buy/sell accounting, partial-sale remainder, loss, fee caps/tax bases, overspending/overselling, malformed inputs, timestamps, missing marks, restart, duplicate IDs/concurrent submissions, and transaction rollback.
-- Setup checker passes on the project environment. pip check reports no broken requirements.
-- Synthetic demo returns final cash INR 10095.90 from INR 10000 after its artificial round trip; this is an arithmetic example, not a strategy result.
-- Real short-window RELIANCE download/reload/chart passed (21 rows).
-- Official current membership fetch returned 50 symbols.
-- Full maximum-history run accepted 34 symbols and rejected 16 histories with invalid provider prices/ranges. Database currently has 34 symbols and 174887 rows, from 1996-01-01 through 2026-12-18. No invalid rows were silently altered or discarded into a tradable dataset.
-- Rejected symbols: ADANIENT, CIPLA, DRREDDY, EICHERMOT, HDFCBANK, HINDALCO, HINDUNILVR, INFY, ITC, M&M, ONGC, SBIN, SUNPHARMA, TATACONSUM, TITAN, TMPV (all .NS).
-- Inspected the RELIANCE chart visually; axis labels, dates and both price series render correctly.
+- Latest full local test run before this notes cleanup passed 62 tests in 9.11 seconds on Python 3.12. One pytest cache warning appeared because the sandbox blocked writing `.pytest_cache`.
+- Setup check passed. `pip check` found no broken requirements.
+- Synthetic demo arithmetic ended at INR 10095.90 from INR 10000. It is not a strategy result.
+- RELIANCE download, reload, and chart passed for 21 rows. The chart was visually inspected.
+- Current official Nifty membership fetch returned 50 symbols.
+- Maximum-history download accepted 34 symbols and rejected 16 histories for invalid provider price/range data. The ignored local database had 174887 rows across 34 symbols, from 1996-01-01 through 2026-12-18. The rejected responses were kept for inspection.
+- Rejected symbols were ADANIENT, CIPLA, DRREDDY, EICHERMOT, HDFCBANK, HINDALCO, HINDUNILVR, INFY, ITC, M&M, ONGC, SBIN, SUNPHARMA, TATACONSUM, TITAN, and TMPV, all with `.NS` suffix.
 
 ## Limits and next steps
-1. Review the tests/demo and money implementation; Claude can provide a second opinion. User will handle commits/pushes later.
-2. Resolve rejected provider histories with a documented data-quality policy or alternate source before using all 50 stocks in research. Raw responses/errors are preserved for inspection. A full clean 50-stock dataset is NOT ready.
-3. Verify cost rules and date applicability. Production-style paper runs remain blocked until this is done; synthetic demo remains available.
-4. Before Phase 3, define corporate-action handling, historical membership, dividend-aware benchmark, and next-session execution. Current broker does not handle corporate actions, settlement, partial fills, leverage, or shorting.
-5. Phase 3 (not started): backtester and baseline strategies. Resume one-feature-per-branch coaching for future work.
+1. This notes cleanup must be reviewed, committed, and pushed by the user. Then confirm it appears in the open PR.
+2. Resolve rejected Yahoo histories with a documented quality policy or another source before researching all 50 stocks. A complete clean 50-stock dataset is not available.
+3. Verify real cost rules and effective dates before regular paper-broker use.
+4. Before Phase 3, define corporate-action handling, historical index membership, a dividend-aware benchmark, and next-session execution. Current broker does not handle corporate actions, settlement, partial fills, leverage, or shorting.
+5. Phase 3 backtester and baseline strategies have not started.
 
-Read these memory files at the next session. Update notes with user decisions, verification outcomes, and actual commit status before stopping.
+At the next session, read PROJECT_BRIEF.md, AGENTS.md, and NOTES.md. Record verification outcomes, actual commit and PR status, decisions, and the next task here before stopping.
